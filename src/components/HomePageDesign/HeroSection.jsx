@@ -1,8 +1,10 @@
-'use client'
-import { motion } from "framer-motion";
+
 import { ArrowRight, Shield, Clock, Star} from "lucide-react";
 import Link from "next/link";
 import Button from '../ui/Button';
+import HeroMotion from '../ui/HeroMotion';
+import ImgRightMotion from '../ui/ImgRightMotion';
+import FologtingCardMotion from '../ui/FologtingCardMotion';
 
 const stats = [
   { icon: Shield, label: "Verified Caregivers", value: "500+" },
@@ -21,10 +23,7 @@ const HeroSection = () => (
     <div className="container py-12 md:py-20">
       <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
         {/* Left */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut" }}
+        <HeroMotion
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent text-accent-foreground text-xs font-medium mb-6">
             <Shield className="w-3.5 h-3.5" />
@@ -66,13 +65,11 @@ const HeroSection = () => (
               </div>
             ))}
           </div>
-        </motion.div>
+        </HeroMotion>
 
         {/* Right — Hero Image */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+        <ImgRightMotion
+    
           className="relative"
         >
           <div className="relative rounded-2xl overflow-hidden shadow-soft">
@@ -87,9 +84,8 @@ const HeroSection = () => (
           </div>
 
           {/* Floating card */}
-          <motion.div
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+          <FologtingCardMotion
+
             className="absolute -bottom-4 -left-4 glass rounded-xl p-4 bg-gray-50 shadow-lg"
           >
             <div className="flex items-center gap-3">
@@ -101,8 +97,8 @@ const HeroSection = () => (
                 <p className="text-xs text-muted-foreground">From 2,400+ reviews</p>
               </div>
             </div>
-          </motion.div>
-        </motion.div>
+          </FologtingCardMotion>
+        </ImgRightMotion>
       </div>
     </div>
   </section>
